@@ -8,11 +8,10 @@ namespace TestBankAccount
         [TestMethod]
         public void Test_Holder_ThrowException()
         {
-            // 1. Arrange (Подготовка)
-            var account = new BankAccount(string.Empty, 100m);
-
-            // 2. Act & Assert 
-            Assert.Throws<ArgumentException>(() => account.Holder);
+            Assert.Throws<ArgumentException>(() =>
+            {
+                var account = new BankAccount(string.Empty, 100m);
+            });
         }
 
         [TestMethod]
@@ -164,8 +163,8 @@ namespace TestBankAccount
 
             // 2. Act 
             acc2.Transfer(acc1, isValid);
-            var expectedAcc1Balance = 1000m - 499m;
-            var expectedAcc2Balance = 1000m + 499m;
+            var expectedAcc1Balance = 1000m - isValid;
+            var expectedAcc2Balance = 500m + isValid;
 
             //3. Assert
             Assert.AreEqual(expectedAcc1Balance, acc1.Balance, "После перевода баланс должен уменьшиться на сумму снятия!");
