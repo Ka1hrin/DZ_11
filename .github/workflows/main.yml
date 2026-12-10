@@ -25,4 +25,4 @@ jobs:
       run: dotnet build DZ_11.slnx --no-restore
 
     - name: Test
-      run: dotnet test --no-build --verbosity normal
+      run: dotnet test DZ_11.slnx --no-build --verbosity normal
